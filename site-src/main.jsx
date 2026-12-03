@@ -25,7 +25,7 @@ function Site() {
   return (
     <main className="vd-container site">
       <header className="site__head">
-        <p className="vd-type-eyebrow">Pazcare design assignment · Vishal Yadav</p>
+        <p className="vd-type-eyebrow">Design system · Vishal Yadav</p>
         <h1 className="vd-type-display">One system, two products, six ideas</h1>
         <p className="site__lead">A design system taken from my portfolio, a Claude Code skill that builds in it, and three layouts each for a team messaging app and a reading profile.</p>
         <div className="site__links">
