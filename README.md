@@ -1,6 +1,6 @@
 # Vishal's design system, skill and six layouts
 
-A Pazcare design assignment by Vishal Yadav, Product (UI/UX) Designer. My portfolio's visual language, written down as a system an AI agent can use, a Claude Code skill that builds new interfaces in it, and three layouts each for two products.
+The visual language of my portfolio, written down as a system an AI agent can use, a Claude Code skill that builds new interfaces in it, and three layouts each for two products. By Vishal Yadav, Product (UI/UX) Designer.
 
 Live: **[vishal-design-system.vercel.app](https://vishal-design-system.vercel.app)** · every layout opens in light or dark from there.
 
