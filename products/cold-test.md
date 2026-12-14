@@ -179,3 +179,38 @@ With only the skill file, the thinking held and the visual details drifted. The 
 | g | Its checklist marked all of c to f as Pass. The rules already existed; the lines were vague enough to pass by eye. | The checklist lines for c to f now count or read aloud instead of judging. |
 
 The clone fix worked: with only the skill file, it found the real system and looked like it. What slipped were rules it already had, so the checklist now counts instead of judging.
+
+## Fifth test: a dense claims table full of errors
+
+**When:** 14 December 2026.
+
+**Who:** a fresh Claude Code agent, on a copy of the repo with no `products/` and no site.
+
+**Why:** a reader asked whether the "Break only when" lines hold up on a dense screen. None of the earlier tests had pushed on them.
+
+**Brief:** the HR benefits admin's daily queue of about 80 health claims, many of them broken (missing document, bill total that does not match, above the yearly limit, duplicate bill, dependant not on the policy, unreadable upload). Fix what you can, return the rest to the employee, and forward the clean ones to the insurer in bulk.
+
+### What it got right
+
+1. **Three real directions:** problems first, counting down to ready, and one claim at a time. It picked counting down to ready, for the question "What can I send to the insurer, and what's holding the rest?"
+2. **One answer, in the dense size:** "30 of 64 ready to forward" in `stat-sm`, with one ink button, "Forward 30 to Star Health".
+3. **Every problem in a sentence,** with the fix where the admin can make it ("Reduce the claim to ₹1,32,000") and "Only Tanvi can fix this" with a message ready to edit where they cannot.
+4. **Counts agreed everywhere,** dates were worked out from today, and the screen was labelled once as a concept.
+5. **The build and the token check passed,** and it checked light, dark, 375px, 1920px and 200% zoom itself.
+
+### What went wrong, and what changed
+
+| # | What happened | What changed |
+| --- | --- | --- |
+| 1 | Dense 32px rows and 44px touch targets clashed, and both said "Never". It went back to 48px rows, so the queue was less dense than a daily tool should be. | Skill: dense rows are for mouse screens; under `(pointer: coarse)` they grow to `--row-h`. On a mouse, the whole 32px row is the target, checkbox cell included. The table recipe shows both. |
+| 2 | The Nav showed a Menu button that opened an empty sheet on phones, though components.md said it would not. It hid the button with its own override. | `Nav.jsx`: with no links and no actions there is no Menu button and no sheet. |
+| 3 | The checkbox recipe's tick rendered as a dot: its sizes were percentages of an empty grid track. | Checkbox and radio recipes size the mark from `--check-size`. |
+| 4 | The back link's arrow hung off the screen at the 16px phone gutter. | Recipe: under 760px it is pulled left by its padding only. |
+| 5 | The review rule in section 1 had no "Why" or "Break only when", and it could not tell whether a batch send is a submit or a yes or no. | Both columns added: a batch send is a submit, with its count and total beside the button, confirmed in a Modal as one yes or no. |
+| 6 | The number of fixed recipes read 8, 9 and 13 in three places. | All three now say thirteen, and name the nine components. |
+| 7 | No recipe for a selected table row; its first try turned the amount blue. Its focus ring was clipped by truncating cells. | Table recipe: a selected row, numbers in ink, and an inset focus ring on the row. |
+| 8 | Daily tools allow nothing over 200ms, but the Modal opened in 300ms. | The Modal and Sheet open in 200ms. |
+| 9 | The accent Tag for "needs you" would have been a second wash beside the selected row. | Skill: when a selected row already carries the wash, that status is a tab or a word. |
+| 10 | It never showed the bill, which is the one thing an admin needs to check a mismatch. Its own last checklist line failed on this. | Skill and checklist: a screen that checks a document against numbers shows the document beside them. |
+
+Earlier tests found missing recipes. This one found rules that each said "Never" and met on the same screen, and two bugs in the system's own code. Density now has a written winner on each kind of screen.
