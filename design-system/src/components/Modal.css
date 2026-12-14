@@ -12,8 +12,9 @@
   overflow: hidden;
 }
 .vd-modal::backdrop { background: var(--color-scrim); }
-.vd-modal[open] { animation: vd-modal-in var(--dur-base) var(--ease-out); }
-.vd-modal[open]::backdrop { animation: vd-modal-fade var(--dur-base) var(--ease-out); }
+/* 200ms, so a Modal fits the ceiling for tools used all day. */
+.vd-modal[open] { animation: vd-modal-in var(--dur-fast) var(--ease-out); }
+.vd-modal[open]::backdrop { animation: vd-modal-fade var(--dur-fast) var(--ease-out); }
 
 /* Near the top of the screen, for a command bar: the field sits where the eye already is. */
 .vd-modal--top { margin: var(--space-9) auto auto; }

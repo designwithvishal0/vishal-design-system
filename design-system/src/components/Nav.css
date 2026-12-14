@@ -41,6 +41,9 @@
   .vd-nav__in { grid-template-columns: 1fr auto auto; }
   .vd-nav__links, .vd-nav__desk { display: none; }
   .vd-nav__menu { display: inline-flex; }
+  /* No links and no actions: no Menu button, so persistent sits at the right edge. */
+  .vd-nav--no-menu .vd-nav__in { grid-template-columns: 1fr auto; }
+  .vd-nav--no-menu .vd-nav__links { display: none; }
   .vd-nav--open .vd-nav__sheet {
     display: flex;
     flex-direction: column;

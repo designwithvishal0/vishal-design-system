@@ -16,14 +16,16 @@ import { IconMenu, IconClose } from './icons.jsx';
  *                 gutter so the name lines up with the panels' text edge (their --space-5 padding)
  *   persistent    something that stays in the bar on phones too, like a search button or the avatar.
  *                 Everything in actions moves into the phone menu.
+ * With no links and no actions there is nothing to put in a menu, so phones show no Menu button.
  * Put the page's sections in .vd-container so they share the bar's frame and the name lines up.
  */
 export function Nav({ brand, brandHref = '#', children, actions, persistent, tone, bordered = false, sticky = true, flush = false, wide = false, label = 'Sections', className }) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const close = (e) => { if (e.target.closest('a')) setOpen(false); };
+  const hasMenu = Boolean(children || actions);
   return (
-    <header className={cx('vd-nav', sticky && 'vd-nav--sticky', bordered && 'vd-nav--bordered', flush && 'vd-nav--flush', wide && 'vd-nav--wide', open && 'vd-nav--open', className)} data-theme={tone === 'light' ? 'light' : undefined}>
+    <header className={cx('vd-nav', sticky && 'vd-nav--sticky', bordered && 'vd-nav--bordered', flush && 'vd-nav--flush', wide && 'vd-nav--wide', open && 'vd-nav--open', !hasMenu && 'vd-nav--no-menu', className)} data-theme={tone === 'light' ? 'light' : undefined}>
       <div className="vd-nav__in">
         <a className="vd-nav__brand" href={brandHref}>{brand}</a>
         <nav className="vd-nav__links" aria-label={label} onClick={close}>{children}</nav>
@@ -32,15 +34,15 @@ export function Nav({ brand, brandHref = '#', children, actions, persistent, ton
           {actions && <div className="vd-nav__desk">{actions}</div>}
           {persistent}
         </div>
-        <Button className="vd-nav__menu" icon size="sm" variant="ghost" aria-label="Menu" aria-expanded={open} aria-controls={menuId} onClick={() => setOpen(!open)}>
+        {hasMenu && <Button className="vd-nav__menu" icon size="sm" variant="ghost" aria-label="Menu" aria-expanded={open} aria-controls={menuId} onClick={() => setOpen(!open)}>
           {open ? <IconClose /> : <IconMenu />}
-        </Button>
+        </Button>}
       </div>
       {/* Phones: the bar holds only the name and Menu. Links and actions live in the open menu. */}
-      <div className="vd-nav__sheet" id={menuId} hidden={!open}>
+      {hasMenu && <div className="vd-nav__sheet" id={menuId} hidden={!open}>
         <nav className="vd-nav__sheet-links" aria-label={`${label} menu`} onClick={close}>{children}</nav>
         {actions && <div className="vd-nav__sheet-actions">{actions}</div>}
-      </div>
+      </div>}
     </header>
   );
 }
