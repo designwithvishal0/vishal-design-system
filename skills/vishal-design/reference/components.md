@@ -86,7 +86,7 @@ Counts over 99 show as "99+". On a selected row an `accent` tag takes the page c
 </Nav>
 ```
 
-A product with one top level view has no links: put the avatar in `persistent` and leave `actions` empty, so phones show no empty menu. In an app, the bar holds the product's name on the left, its top level views as links in the centre (the current one underlined), and on the right a search or command trigger and the person's avatar. Places inside a view, like channels, folders, accounts and filters, never go in the bar: they belong in a rail or a list. On phones everything in `actions` moves into the menu; put what must stay in the bar, like a search button, in `persistent`.
+A product with one top level view has no links: put the avatar in `persistent` and leave `actions` empty. With no links and no actions the Nav shows no Menu button at all, so phones never get an empty menu. In an app, the bar holds the product's name on the left, its top level views as links in the centre (the current one underlined), and on the right a search or command trigger and the person's avatar. Places inside a view, like channels, folders, accounts and filters, never go in the bar: they belong in a rail or a list. On phones everything in `actions` moves into the menu; put what must stay in the bar, like a search button, in `persistent`.
 
 `NavList` is the vertical sidebar list (extension). `NavList.Heading` with an optional `action`, `NavList.Item` with `current`, `unread` (weight 650), `leading`, `trailing`. The current item is a neutral surface, never the accent, so the sidebar never competes with the content.
 

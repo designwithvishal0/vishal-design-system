@@ -225,7 +225,7 @@ Rules: onboarding is rare and sets the tone, so it may be big: one question or o
 
 ## Fixed recipes for missing components
 
-The system ships eight components. These twelve more are not components yet, so every product builds them from one fixed recipe, the same way each time. Mark each as an extension in the hand back.
+The system ships nine components (Avatar, Button, Card, Cover, Input, List, Modal with Sheet, Nav with NavList, Tag). These thirteen more are not components yet, so every product builds them from one fixed recipe, the same way each time. Mark each as an extension in the hand back.
 
 ### Tabs
 
@@ -294,7 +294,17 @@ Relative: the comfortable and dense List.
 .table .num { text-align: right; font-variant-numeric: tabular-nums; }
 ```
 
-Rules: hairlines between rows only, no vertical lines, no zebra stripes. Text left, numbers right in tabular numerals. Dense tables use `--row-h-dense`. A table wider than the screen scrolls sideways inside its own container. On phones, a table of records becomes a List with one row per record.
+Rules: hairlines between rows only, no vertical lines, no zebra stripes. Text left, numbers right in tabular numerals. Dense tables use `--row-h-dense` on mouse screens and `--row-h` under `(pointer: coarse)`:
+
+```css
+.table--dense td { block-size: var(--row-h-dense); }
+@media (pointer: coarse) { .table--dense td { block-size: var(--row-h); } }
+.table tr[aria-selected='true'] td { background: var(--accent-wash); color: var(--color-ink); }
+.table tr[aria-selected='true'] td:first-child { font-weight: var(--weight-ui); }
+.table tr:focus-visible { outline: var(--focus-width) solid var(--color-ink); outline-offset: calc(var(--focus-offset) * -1); }
+```
+
+A selected row gets the wash and weight 650 on its first cell; its numbers stay ink. Rows you can pick for a bulk action get a first column of checkboxes, and the whole cell is the checkbox's label, so on a mouse screen the 32px row is the target. The focus ring goes on the row, inset, because truncating cells clip a ring that sits outside them. Headers stick with `position: sticky; top: 0` inside the table's own scroll container. A table wider than the screen scrolls sideways inside its own container. On phones, a table of records becomes a List with one row per record.
 
 ### Checkbox
 
@@ -304,7 +314,7 @@ Relative: the Input's border and the primary Button's fill.
 /* EXTENSION: checkbox */
 .check { appearance: none; inline-size: var(--check-size); block-size: var(--check-size); margin: 0; border: var(--border-w) solid var(--color-edge); border-radius: var(--radius-check); background: transparent; display: inline-grid; place-content: center; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out); }
 .check:checked { background: var(--color-btn); border-color: var(--color-btn); }
-.check:checked::after { content: ''; inline-size: 40%; block-size: 70%; border: solid var(--color-on-btn); border-width: 0 calc(var(--border-w) * 2) calc(var(--border-w) * 2) 0; rotate: 45deg; translate: 0 -12%; }
+.check:checked::after { content: ''; inline-size: calc(var(--check-size) * .3); block-size: calc(var(--check-size) * .55); border: solid var(--color-on-btn); border-width: 0 calc(var(--border-w) * 2) calc(var(--border-w) * 2) 0; rotate: 45deg; translate: 0 -12%; }
 ```
 
 Rules: a native `<input type="checkbox">` inside its `<label>`, so the whole label is the 44px touch target. Label in `small`, 8px from the box. Checked is ink, never the accent. A group of checkboxes sits 12px apart with a `label` heading.
@@ -367,7 +377,7 @@ Relative: the checkbox recipe, made round, inside a comfortable List row. For on
 .choice:has(:checked) { background: var(--accent-wash); font-weight: var(--weight-ui); }
 .radio { appearance: none; inline-size: var(--check-size); block-size: var(--check-size); margin: 0; border: var(--border-w) solid var(--color-edge); border-radius: var(--radius-round); display: inline-grid; place-content: center; }
 .radio:checked { border-color: var(--color-btn); }
-.radio:checked::after { content: ''; inline-size: 50%; block-size: 50%; border-radius: var(--radius-round); background: var(--color-btn); }
+.radio:checked::after { content: ''; inline-size: calc(var(--check-size) * .5); block-size: calc(var(--check-size) * .5); border-radius: var(--radius-round); background: var(--color-btn); }
 .choice:has(:focus-visible) { outline: var(--focus-width) solid var(--color-ink); outline-offset: var(--focus-offset); }
 ```
 
@@ -410,7 +420,7 @@ Rules: each step is a past tense fact with its date ("Documents checked, 4 Nov")
 
 ### A back link
 
-A ghost `sm` Button with `IconBack` before the word, pulled left by its own padding plus the icon and its gap (`calc((var(--space-4) + var(--icon-sm) + var(--space-2)) * -1)`), so the icon hangs in the margin and the word lines up with the text edge below, like a hanging bullet.
+A ghost `sm` Button with `IconBack` before the word, pulled left by its own padding plus the icon and its gap (`calc((var(--space-4) + var(--icon-sm) + var(--space-2)) * -1)`), so the icon hangs in the margin and the word lines up with the text edge below, like a hanging bullet. Under 760px the gutter is too narrow to hang in, so the button is pulled left by its padding only and the icon sits at the text edge.
 
 ### Select
 
